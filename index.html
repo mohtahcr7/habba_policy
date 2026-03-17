@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سياسة الخصوصية — حَبَّة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:      #2D6A4F;
+      --green-dark: #1B4332;
+      --green-mid:  #40916C;
+      --gold:       #C8A96E;
+      --gold-light: #F0DFB8;
+      --bg:         #F9F6F0;
+      --card:       #FFFFFF;
+      --text:       #1A1A2E;
+      --sub:        #5A5A72;
+      --border:     #E0D8CC;
+      --radius:     16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      direction: rtl;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, var(--green-mid) 100%);
+      padding: 60px 24px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(200,169,110,0.18) 0%, transparent 65%);
+    }
+
+    header::after {
+      content: '📿';
+      position: absolute;
+      font-size: 220px;
+      opacity: 0.06;
+      top: -30px;
+      left: -20px;
+      line-height: 1;
+    }
+
+    .header-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50px;
+      padding: 8px 20px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .app-badge span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    header h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    header p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 400;
+    }
+
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 20px auto;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    /* ── INTRO CARD ── */
+    .intro-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      box-shadow: 0 4px 24px rgba(45,106,79,0.07);
+    }
+
+    .intro-icon {
+      font-size: 36px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .intro-card p {
+      font-size: 15px;
+      color: var(--sub);
+      line-height: 1.9;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s;
+    }
+
+    .section:hover {
+      box-shadow: 0 6px 28px rgba(45,106,79,0.1);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(45,106,79,0.04), transparent);
+    }
+
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green), var(--green-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(45,106,79,0.25);
+    }
+
+    .section-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .section-body {
+      padding: 22px 28px;
+      font-size: 14.5px;
+      color: var(--sub);
+      line-height: 1.95;
+    }
+
+    .section-body p + p { margin-top: 12px; }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: linear-gradient(135deg, rgba(45,106,79,0.06), rgba(200,169,110,0.06));
+      border: 1px solid rgba(45,106,79,0.15);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    /* ── LIST ── */
+    ul.check-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    ul.check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 14.5px;
+      color: var(--sub);
+    }
+
+    ul.check-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    ul.cross-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    ul.cross-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 14.5px;
+      color: var(--sub);
+    }
+
+    ul.cross-list li::before {
+      content: '✗';
+      color: #E57373;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── PERMISSION CHIPS ── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(45,106,79,0.08);
+      border: 1px solid rgba(45,106,79,0.2);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .chip-no {
+      background: rgba(229,115,115,0.07);
+      border-color: rgba(229,115,115,0.2);
+      color: #B71C1C;
+    }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '✉';
+      position: absolute;
+      font-size: 140px;
+      opacity: 0.05;
+      left: -20px;
+      bottom: -30px;
+    }
+
+    .contact-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 20px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: background 0.2s;
+    }
+
+    .contact-email:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* ── DATE BADGE ── */
+    .date-row {
+      text-align: center;
+      padding: 24px 0 0;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 13px;
+      color: var(--sub);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .date-badge strong {
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-dark);
+      text-align: center;
+      padding: 32px 20px;
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+    }
+
+    footer span { color: var(--gold); font-weight: 700; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 540px) {
+      .section-header, .section-body { padding: 18px 20px; }
+      .intro-card { padding: 22px 20px; flex-direction: column; gap: 12px; }
+      header { padding: 44px 20px 38px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="app-badge">
+      <span>📿 حَبَّة — Habba App</span>
+    </div>
+    <h1>سياسة <em>الخصوصية</em></h1>
+    <div class="gold-line"></div>
+    <p>Privacy Policy — نلتزم بحماية خصوصيتكم الكاملة</p>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <div class="intro-icon">🤲</div>
+    <p>
+      يسعدنا أن نقدم لكم تطبيق <strong>حَبَّة</strong> — رفيقكم اليومي للتسبيح والأذكار الإسلامية.
+      نحن نُقدّر خصوصيتكم ونلتزم بحمايتها الكاملة.
+      توضح هذه الصفحة بشفافية تامة كيفية تعاملنا مع بياناتكم.
+    </p>
+  </div>
+
+  <!-- 1. ما لا نجمعه -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🚫</div>
+      <h2>البيانات التي لا نجمعها</h2>
+    </div>
+    <div class="section-body">
+      <p>تطبيق حَبَّة <strong>لا يجمع أي بيانات شخصية</strong> من المستخدمين على الإطلاق. لا يوجد تسجيل، لا يوجد تتبع، لا يوجد إرسال لأي بيانات خارج جهازكم.</p>
+      <ul class="cross-list">
+        <li>الاسم أو البريد الإلكتروني أو رقم الهاتف</li>
+        <li>الموقع الجغرافي</li>
+        <li>معرّف الجهاز أو الـ IMEI</li>
+        <li>بيانات الاستخدام أو الـ Analytics</li>
+        <li>أي بيانات تعريفية شخصية</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. التخزين المحلي -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💾</div>
+      <h2>التخزين المحلي على جهازكم</h2>
+    </div>
+    <div class="section-body">
+      <p>جميع البيانات المتعلقة باستخدامكم للتطبيق تُحفظ <strong>محلياً على جهازكم فقط</strong> ولا تُغادره أبداً.</p>
+      <ul class="check-list">
+        <li>عدد التسبيحات اليومية</li>
+        <li>أهدافكم من الأذكار</li>
+        <li>الإحصائيات الأسبوعية</li>
+        <li>إعدادات التطبيق (الاهتزاز، الثيم)</li>
+      </ul>
+      <div class="highlight">
+        🔒 هذه البيانات ملككم وحدكم — لا أحد يراها غيركم.
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. الاتصال بالإنترنت -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📡</div>
+      <h2>الاتصال بالإنترنت</h2>
+    </div>
+    <div class="section-body">
+      <p>تطبيق حَبَّة <strong>يعمل بالكامل بدون إنترنت (Offline)</strong>. لا يتصل التطبيق بأي خادم خارجي ولا يُرسل أي بيانات عبر الشبكة.</p>
+      <p>الاتصال بالإنترنت مطلوب فقط في حالة واحدة:</p>
+      <ul class="check-list">
+        <li>فتح تقييم التطبيق على Google Play (اختياري تماماً)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. الأذونات -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔐</div>
+      <h2>أذونات التطبيق</h2>
+    </div>
+    <div class="section-body">
+      <p>يطلب التطبيق إذناً وحيداً فقط:</p>
+      <div class="chips">
+        <div class="chip">📳 VIBRATE — الاهتزاز</div>
+      </div>
+      <p style="margin-top:14px;">هذا الإذن مخصص فقط لتوفير اهتزاز خفيف مع كل نقرة لتسبيحة، يحاكي المسبحة الحقيقية.</p>
+      <p>لا نطلب هذه الأذونات:</p>
+      <div class="chips">
+        <div class="chip chip-no">📍 الموقع</div>
+        <div class="chip chip-no">📷 الكاميرا</div>
+        <div class="chip chip-no">👥 جهات الاتصال</div>
+        <div class="chip chip-no">📂 الملفات</div>
+        <div class="chip chip-no">🎤 الميكروفون</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. مشاركة البيانات -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🤝</div>
+      <h2>مشاركة البيانات مع أطراف ثالثة</h2>
+    </div>
+    <div class="section-body">
+      <p>نحن <strong>لا نشارك أي بيانات</strong> مع أي طرف ثالث مهما كان. لا يوجد لدينا:</p>
+      <ul class="cross-list">
+        <li>شراكات إعلانية</li>
+        <li>أدوات تحليل بيانات (Analytics)</li>
+        <li>خدمات تتبع</li>
+        <li>بيع أو تأجير البيانات</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. حقوق المستخدم -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <h2>حقوقكم الكاملة</h2>
+    </div>
+    <div class="section-body">
+      <p>بما أن جميع بياناتكم محفوظة محلياً، فأنتم تتحكمون فيها بالكامل:</p>
+      <ul class="check-list">
+        <li>مسح جميع البيانات من الإعدادات ← إعادة تعيين البيانات</li>
+        <li>حذف التطبيق نهائياً لمسح كل شيء من جهازكم</li>
+        <li>تعديل أهدافكم وإعداداتكم في أي وقت</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. تحديثات السياسة -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔄</div>
+      <h2>تحديثات سياسة الخصوصية</h2>
+    </div>
+    <div class="section-body">
+      <p>قد نُحدّث هذه السياسة من وقت لآخر. في حال وجود أي تغييرات جوهرية، سيتم إخطاركم عبر تحديث التطبيق على Google Play.</p>
+      <p>استمراركم في استخدام التطبيق بعد أي تعديل يُعدّ موافقةً ضمنيةً على السياسة المُحدَّثة.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <h2>تواصلوا معنا</h2>
+    <p>لأي استفسار أو ملاحظة حول سياسة الخصوصية</p>
+    <a href="mailto:mansorahmed1961@gmail.com" class="contact-email">
+      mansorahmed1961@gmail.com
+    </a>
+  </div>
+
+  <!-- DATE -->
+  <div class="date-row">
+    <div class="date-badge">
+      <span>📅</span>
+      <span>آخر تحديث: <strong>مارس 2025</strong></span>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>جميع الحقوق محفوظة © 2025 — <span>حَبَّة</span> · تطبيق التسبيح الإسلامي</p>
+  <p style="margin-top:8px;">بُنِيَ بمحبة للمسلمين في كل مكان 🤲</p>
+</footer>
+
+</body>
+</html>
